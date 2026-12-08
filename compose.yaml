@@ -1,0 +1,21 @@
+# Optional dependencies. Do not use while existing services occupy these ports.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: "${MOVIES_DB_PASSWORD:?set MOVIES_DB_PASSWORD in .env.local}"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - movie-postgres:/var/lib/postgresql/data
+      - ./tools/init-databases.sql:/docker-entrypoint-initdb.d/01-databases.sql:ro
+  redis:
+    image: redis:7
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env.local}"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - movie-redis:/data
+volumes:
+  movie-postgres:
+  movie-redis:

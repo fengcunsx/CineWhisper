@@ -1,0 +1,36 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+tls/
+# Dependencies, builds and runtime state
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.next/
+frontend/out/
+.runtime/
+artifacts/
+*.exe
+*.log
+.idea/
+.vscode/
+.DS_Store
+# Large local datasets and trusted FAISS snapshots
+localData/
+frontend/public/posters/
+agent/localData/
+go_backend/data/
+*.faiss
+*.pkl
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+*.tsbuildinfo

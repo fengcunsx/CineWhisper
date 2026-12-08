@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package agent;
+
+option go_package = "movieAGI/go_backend/rpc/pb";
+
+service Agent {
+  rpc Chat(ChatRequest) returns (ChatResponse) {}
+}
+
+message ChatRequest {
+  string user_id = 1;
+  string session_id = 2;
+  string message = 3;
+  string timestamp = 4;
+  map<string,string> metadata = 5;
+}
+
+message ChatResponse {
+  string message = 1;
+  map<string,string> metadata = 2;
+  bool should_recommend = 3;
+  repeated string recommend_movies = 4;
+  int64 theme_id = 5;  // Python 返回真实 theme_id
+}
