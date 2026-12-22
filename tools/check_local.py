@@ -13,8 +13,13 @@ def main():
     errors = []
     if sys.version_info[:2] != (3, 12):
         errors.append("Use Python 3.12 (validated runtime).")
-    for name, value in [("DEEPSEEK_API_KEY", DEEPSEEK_API_KEY), ("ZHIPU_API_KEY", ZHIPU_API_KEY)]:
-        if not value:
+    for name, value in [
+        ("JWT_SECRET", os.getenv("JWT_SECRET")),
+        ("JWT_REFRESH_SECRET", os.getenv("JWT_REFRESH_SECRET")),
+        ("DEEPSEEK_API_KEY", DEEPSEEK_API_KEY),
+        ("ZHIPU_API_KEY", ZHIPU_API_KEY),
+    ]:
+        if not (value or "").strip():
             errors.append(f"Missing {name} in .env.local / process environment.")
     for filename in ["index.faiss", "index.pkl"]:
         if not (Path(FAISS_INDEX_PATH) / filename).is_file():

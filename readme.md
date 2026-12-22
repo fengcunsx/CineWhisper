@@ -129,12 +129,12 @@ flowchart LR
 
 ```powershell
 .\start-local.cmd
-# 等待 CineWhisper ready，然后打开 http://localhost:9090
+# 首页检查通过后自动打开 http://localhost:9090
 .\stop-local.cmd
 # 停止四个应用服务，保留 PostgreSQL / Redis
 ```
 
-也可以双击这两个文件。启停有进程归属检查，日志保存在 `.runtime/`。
+也可以双击仓库根目录的这两个文件。启停有进程归属检查，日志保存在 `.runtime/`。如需仅启动服务，可直接运行 `.\start-local.ps1`。
 
 ### 新机器
 

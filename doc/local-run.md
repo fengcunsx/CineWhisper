@@ -7,8 +7,8 @@
 Go module 继续使用 movieAGI/go_backend，Python 入口继续使用 agent.movieAGI。
 
 1. 确保 PostgreSQL、Redis 已运行。
-2. 双击根目录 `start-local.cmd`。
-3. 看到 `CineWhisper ready: http://localhost:9090` 后打开该地址。
+2. 双击与 `setup-local.ps1` 同目录的 `start-local.cmd`。如果保留了旧版本，请确认选中的是当前仓库中的脚本。
+3. 启动脚本先检查 `JWT_SECRET` 和 `JWT_REFRESH_SECRET` 等配置，首页返回 HTTP 200 后自动打开 <http://localhost:9090>。直接运行 `start-local.ps1` 可跳过自动打开浏览器。
 4. 在注册页建立自己的账号，然后登录。
 5. 双击 `stop-local.cmd` 结束本项目启动的服务。
 

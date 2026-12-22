@@ -69,6 +69,9 @@ try {
     Start-MovieService 'agent' $pythonExe @('-B','-m','agent.rpc.server') $projectRoot 50051
     Start-MovieService 'frontend' $nodeExe @('node_modules/next/dist/bin/next','start','--hostname','127.0.0.1') (Join-Path $projectRoot 'frontend') 3000
     Start-MovieService 'backend' (Join-Path $runtimeRoot 'movie-backend.exe') @() (Join-Path $projectRoot 'go_backend') 9090
+    # Check the complete Go -> Next.js route before opening the browser.
+    $response = Invoke-WebRequest -UseBasicParsing -Uri 'http://127.0.0.1:9090/' -TimeoutSec 15
+    if ($response.StatusCode -ne 200) { throw "Homepage returned HTTP $($response.StatusCode)." }
 } catch {
     Write-Warning 'Startup incomplete. Logs retained; run stop-local.cmd to stop managed services.'
     throw
